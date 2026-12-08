@@ -1,0 +1,22 @@
+{
+  "name": "anchal-birthday-wish",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive birthday celebration web experience for Anchal — editorial reveal, flipbook album, living ASCII portrait, crystal hearts, and starry finale.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "birthday",
+    "celebration",
+    "anchal",
+    "flipbook",
+    "ascii-portrait",
+    "static-site"
+  ],
+  "author": "",
+  "license": "ISC"
+}

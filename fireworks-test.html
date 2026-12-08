@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Anchal's Starry Night Birthday Surprise ✨</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #02040b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Outer Container */
+    #miyo-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #02040a;
+    }
+
+    /* Van Gogh Painting Canvas / Background */
+    .painting-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: url('/ref/miyo_bg_clean.png') no-repeat center bottom;
+      background-size: cover;
+      transform: translateZ(0);
+      will-change: transform;
+      z-index: 1;
+    }
+
+    /* Subtle twilight vignette */
+    .sky-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0) 40%, rgba(2, 6, 18, 0.3) 85%, rgba(2, 4, 12, 0.65) 100%);
+    }
+
+    /* Interactive Fireworks Canvas */
+    #fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Top Navigation Controls */
+    .top-controls {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top));
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .ctrl-btn {
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.08);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .music-note-icon {
+      font-size: 20px;
+      transition: transform 0.4s ease;
+    }
+
+    .ctrl-btn.playing .music-note-icon {
+      animation: musicPulse 1.6s ease-in-out infinite;
+      color: #fde68a;
+      text-shadow: 0 0 12px rgba(253, 230, 138, 0.9);
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.2) rotate(-8deg); }
+      75% { transform: scale(1.12) rotate(8deg); }
+    }
+
+    /* Right side indicator dots (exact MiYo aesthetic) */
+    .side-dots {
+      position: absolute;
+      right: 18px;
+      bottom: max(34px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .side-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 7px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Bottom Subtitle / Blessing Box */
+    .quote-box {
+      position: absolute;
+      bottom: max(32px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 640px;
+      text-align: center;
+      z-index: 15;
+      pointer-events: none;
+      padding: 6px 14px;
+      background: radial-gradient(ellipse at center, rgba(3, 7, 20, 0.65) 0%, rgba(3, 7, 20, 0) 80%);
+      border-radius: 20px;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(17px, 4vw, 22px);
+      line-height: 1.45;
+      color: #fffdf5;
+      font-weight: 500;
+      letter-spacing: 0.035em;
+      text-shadow: 0 0 16px rgba(254, 240, 138, 0.9), 0 2px 10px rgba(0, 0, 0, 0.95);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .quote-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tap prompt hint */
+    .tap-hint {
+      position: absolute;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 15;
+      pointer-events: none;
+      animation: hintFade 3s ease-in-out infinite;
+    }
+
+    @keyframes hintFade {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="miyo-container">
+    <!-- Starry Night Town Painting -->
+    <div class="painting-bg"></div>
+    <div class="sky-vignette"></div>
+
+    <!-- Fireworks & Particle Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Top Controls -->
+    <div class="top-controls">
+      <button class="ctrl-btn" id="close-btn" title="Back to Celebration" onclick="handleClose()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <button class="ctrl-btn playing" id="music-toggle-btn" title="Toggle Music">
+        <span class="music-note-icon">🎵</span>
+      </button>
+    </div>
+
+    <!-- Right Side Indicator Dots (exact MiYo aesthetic) -->
+    <div class="side-dots">
+      <div class="side-dot"></div>
+      <div class="side-dot"></div>
+      <div class="side-dot"></div>
+    </div>
+
+    <!-- Bottom Subtitle / Blessing Quotes -->
+    <div class="quote-box">
+      <p class="quote-text" id="quote-text">Stay curious. The next chapter is going to be wonderful, Anchal.</p>
+    </div>
+
+    <div class="tap-hint">✨ Tap the sky to launch fireworks ✨</div>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="birthday-audio" preload="auto" loop>
+    <source src="/ref/miyo_birthday_song.mp3" type="audio/mp3">
+    <source src="/ref/happy_birthday_music.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function handleClose() {
+      if (window.parent && window.parent !== window) {
+        if (typeof window.parent.closeGlobalFireworks === 'function') {
+          window.parent.closeGlobalFireworks();
+          return;
+        }
+        if (typeof window.parent.closeFireworksModal === 'function') {
+          window.parent.closeFireworksModal();
+          return;
+        }
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '/';
+      }
+    }
+
+    // --- Audio Controller ---
+    const audio = document.getElementById('birthday-audio');
+    const musicBtn = document.getElementById('music-toggle-btn');
+    let isMusicPlaying = false;
+
+    function startMusic() {
+      if (audio && !isMusicPlaying) {
+        audio.volume = 0.85;
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          isMusicPlaying = false;
+          musicBtn.classList.remove('playing');
+        });
+      }
+    }
+
+    function toggleMusic() {
+      if (!audio) return;
+      if (isMusicPlaying) {
+        audio.pause();
+        isMusicPlaying = false;
+        musicBtn.classList.remove('playing');
+      } else {
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(console.warn);
+      }
+    }
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMusic();
+    });
+
+    document.addEventListener('click', () => {
+      if (!isMusicPlaying) startMusic();
+    }, { once: true });
+
+    setTimeout(startMusic, 300);
+
+    // --- Synthesized Sound Effects ---
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function getAudioCtx() {
+      if (!actx && AudioCtx) actx = new AudioCtx();
+      if (actx && actx.state === 'suspended') actx.resume();
+      return actx;
+    }
+
+    function playBoomSound(pitch = 1) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140 * pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(26, now + 0.65);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.75);
+      } catch(e) {}
+    }
+
+    function playLaunchSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(850, now + 0.32);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      } catch(e) {}
+    }
+
+    // --- Subtitle Quotes Rotation (Personalized for Anchal) ---
+    const quotes = [
+      "Stay curious. The next chapter is going to be wonderful, Anchal.",
+      "More room for every dream still waiting, Anchal.",
+      "May your year ahead shine as brightly as your smile.",
+      "To the most beautiful soul, Happy Birthday Anchal ❤️",
+      "May your life be filled with endless joy, magic, and starlight."
+    ];
+
+    let quoteIdx = 0;
+    const quoteEl = document.getElementById('quote-text');
+
+    function cycleQuotes() {
+      if (!quoteEl) return;
+      quoteEl.classList.remove('visible');
+      setTimeout(() => {
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        quoteEl.textContent = quotes[quoteIdx];
+        quoteEl.classList.add('visible');
+      }, 700);
+    }
+
+    setTimeout(() => {
+      quoteEl.classList.add('visible');
+      setInterval(cycleQuotes, 6500);
+    }, 2400);
+
+    const getNow = () => performance.now();
+    const canvas = document.getElementById('fireworks-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Color palettes directly matching MiYo demo video frames:
+    const PALETTES = [
+      ['#ff0077', '#ff3399', '#ff66cc', '#ffffff'], // Neon Magenta Rose
+      ['#b026ff', '#cc33ff', '#a855f7', '#ffffff'], // Royal Purple Violet
+      ['#00f0ff', '#38bdf8', '#70f0ff', '#ffffff'], // Electric Sky Cyan
+      ['#ffcc00', '#fbbf24', '#fff066', '#ffffff'], // Imperial Gold
+      ['#00ff88', '#34d399', '#70ffcc', '#ffffff']  // Emerald Green
+    ];
+
+    // --- PHASE 1 & 2: Particle Matrix Text ("Happy Birthday, Anchal") ---
+    class TextParticle {
+      constructor(targetX, targetY, delay) {
+        this.tx = targetX;
+        this.ty = targetY;
+        this.x = targetX + (Math.random() - 0.5) * width * 0.85;
+        this.y = targetY + (Math.random() - 0.5) * height * 0.5;
+        this.sx = this.x;
+        this.sy = this.y;
+
+        this.delay = delay;
+        this.startTime = getNow() + delay;
+        this.duration = 1400;
+        this.size = Math.random() * 1.5 + 2.6;
+        this.alpha = 0;
+        this.assembled = false;
+        this.dispersed = false;
+
+        this.vx = 0;
+        this.vy = 0;
+      }
+
+      update(now) {
+        if (!this.dispersed) {
+          if (now < this.startTime) {
+            this.x += Math.sin(now * 0.002 + this.delay) * 0.3;
+            this.y += Math.cos(now * 0.002 + this.delay) * 0.3;
+            this.alpha = Math.min(this.alpha + 0.03, 0.45);
+            return true;
+          }
+
+          const elapsed = now - this.startTime;
+          const progress = Math.min(1, elapsed / this.duration);
+          const ease = 1 - Math.pow(1 - progress, 3);
+
+          this.x = this.sx + (this.tx - this.sx) * ease;
+          this.y = this.sy + (this.ty - this.sy) * ease;
+          this.alpha = 0.45 + ease * 0.55;
+
+          if (progress >= 1) {
+            this.assembled = true;
+            this.x = this.tx + Math.sin(now * 0.004 + this.delay) * 0.75;
+            this.y = this.ty + Math.cos(now * 0.004 + this.delay) * 0.75;
+          }
+          return true;
+        } else {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vx *= 0.985;
+          this.vy *= 0.985;
+          this.alpha *= 0.965;
+          return this.alpha > 0.02;
+        }
+      }
+
+      disperse(centerX, centerY) {
+        this.dispersed = true;
+        const angle = Math.atan2(this.y - centerY, this.x - centerX) + (Math.random() - 0.5) * 0.7;
+        const speed = Math.random() * 5.5 + 1.8;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - Math.random() * 1.8;
+      }
+
+      draw(ctx) {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, Math.max(0, this.alpha));
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.95)';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let textParticles = [];
+    let textState = 'forming';
+
+    function initTextParticles() {
+      textParticles = [];
+      const off = document.createElement('canvas');
+      const offCtx = off.getContext('2d');
+      off.width = width;
+      off.height = height;
+
+      const fontSize = Math.min(Math.max(width * 0.095, 28), 54);
+      offCtx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`;
+      offCtx.textAlign = 'center';
+      offCtx.textBaseline = 'middle';
+      offCtx.fillStyle = '#ffffff';
+
+      const lines = ['Happy', 'Birthday,', 'Anchal'];
+      const lineHeight = fontSize * 1.28;
+      const centerY = height * 0.28;
+      const startY = centerY - ((lines.length - 1) * lineHeight) / 2;
+
+      lines.forEach((line, idx) => {
+        offCtx.fillText(line, width / 2, startY + idx * lineHeight);
+      });
+
+      const imgData = offCtx.getImageData(0, 0, width, height).data;
+      const step = Math.max(5, Math.floor(width / 75));
+
+      for (let y = 0; y < height; y += step) {
+        for (let x = 0; x < width; x += step) {
+          const alpha = imgData[(y * width + x) * 4 + 3];
+          if (alpha > 120) {
+            const tx = x + (Math.random() - 0.5) * 1.5;
+            const ty = y + (Math.random() - 0.5) * 1.5;
+            const delay = Math.random() * 320;
+            textParticles.push(new TextParticle(tx, ty, delay));
+          }
+        }
+      }
+
+      textState = 'forming';
+
+      // After 2.8s, disperse particles and begin grand fireworks
+      setTimeout(() => {
+        textState = 'dispersed';
+        textParticles.forEach(p => p.disperse(width / 2, centerY));
+        
+        // Launch graceful choreographed opening salvo
+        launchTargetedRocket(width * 0.32, height * 0.25, PALETTES[0]); // Magenta
+        setTimeout(() => launchTargetedRocket(width * 0.68, height * 0.22, PALETTES[1]), 500); // Violet
+        setTimeout(() => launchTargetedRocket(width * 0.50, height * 0.16, PALETTES[2]), 1100); // Cyan
+        setTimeout(() => launchTargetedRocket(width * 0.26, height * 0.29, PALETTES[3]), 1700); // Gold
+        setTimeout(() => launchTargetedRocket(width * 0.74, height * 0.24, PALETTES[4]), 2300); // Green
+      }, 2900);
+    }
+
+    // --- PHASE 3: Fireworks Engine ---
+    class Rocket {
+      constructor(startX, startY, targetX, targetY, palette) {
+        this.x = startX;
+        this.y = startY;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.palette = palette;
+        
+        const angle = Math.atan2(targetY - startY, targetX - startX);
+        const dist = Math.hypot(targetX - startX, targetY - startY);
+        this.speed = Math.min(16, Math.max(11, dist / 20));
+        this.vx = Math.cos(angle) * this.speed;
+        this.vy = Math.sin(angle) * this.speed;
+
+        this.trail = [];
+        this.color = palette[0];
+        playLaunchSound();
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 10) this.trail.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // When reaching apex or target height, explode
+        if (this.vy >= 0 || this.y <= this.targetY) {
+          return false;
+        }
+        return true;
+      }
+
+      draw(ctx) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        this.trail.forEach((t, i) => {
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, 2.5 * (i / this.trail.length), 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.globalAlpha = (i / this.trail.length) * 0.9;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = this.color;
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+
+    // High-fidelity streaming spark trails (matching MiYo demo frame 24)
+    class Spark {
+      constructor(x, y, color, speedMultiplier = 1, isWillow = false) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.isWillow = isWillow;
+
+        const angle = Math.random() * Math.PI * 2;
+        // Expansive radial velocity
+        const speed = (Math.random() * 8.5 + 3.5) * speedMultiplier;
+
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.drag = isWillow ? 0.975 : 0.96;
+        this.gravity = isWillow ? 0.075 : 0.045;
+        this.alpha = 1;
+        // Longer lingering burn (approx 2 to 2.5 seconds)
+        this.decay = isWillow ? Math.random() * 0.006 + 0.005 : Math.random() * 0.008 + 0.007;
+        this.size = Math.random() * 2.6 + 2.2;
+        this.history = [];
+        this.maxHistory = Math.floor(Math.random() * 12 + 18); // Long streaming tails
+      }
+
+      update() {
+        this.history.unshift({ x: this.x, y: this.y });
+        if (this.history.length > this.maxHistory) this.history.pop();
+
+        this.vx *= this.drag;
+        this.vy *= this.drag;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        return this.alpha > 0;
+      }
+
+      draw(ctx) {
+        if (this.alpha <= 0 || this.history.length < 2) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+
+        // Draw streaming light stroke
+        for (let i = 0; i < this.history.length - 1; i++) {
+          const p1 = this.history[i];
+          const p2 = this.history[i + 1];
+          const segmentAlpha = this.alpha * (1 - i / this.history.length);
+          if (segmentAlpha <= 0) break;
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = this.color;
+          ctx.globalAlpha = Math.min(1, segmentAlpha * 1.2);
+          ctx.lineWidth = Math.max(0.8, this.size * (1 - i / this.history.length));
+          ctx.stroke();
+        }
+
+        // Draw glowing head
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 0.9, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = Math.min(1, this.alpha);
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    class WaterReflection {
+      constructor(burstX, color) {
+        // Constrain strictly to the river channel in the painting
+        const riverCenterX = width * 0.50;
+        this.x = riverCenterX + (burstX - riverCenterX) * 0.28 + (Math.random() - 0.5) * 20;
+        // Strictly below the stone bridge arches (y: 78% to 88%)
+        this.y = height * (0.79 + Math.random() * 0.09);
+        this.color = color;
+        this.alpha = 0.28;
+        this.width = Math.random() * 28 + 14;
+        this.decay = 0.012;
+      }
+
+      update() {
+        this.alpha -= this.decay;
+        this.width += 0.4;
+        return this.alpha > 0;
+      }
+
+      draw(ctx) {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = Math.min(0.4, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 8;
+
+        // Soft, authentic water reflection glimmer
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y, this.width, 1.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let rockets = [];
+    let sparks = [];
+    let reflections = [];
+
+    function explode(x, y, palette) {
+      console.log('💥 EXPLODE at', Math.round(x), Math.round(y), 'palette:', palette[0]);
+      playBoomSound(Math.random() * 0.4 + 0.8);
+      const isWillow = Math.random() < 0.35;
+      const count = isWillow ? 130 : 95;
+
+      for (let i = 0; i < count; i++) {
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const speedMult = Math.random() * 0.4 + 0.8;
+        sparks.push(new Spark(x, y, color, speedMult, isWillow));
+      }
+
+      // Add radiant water reflection down along the river
+      const riverCenter = width * 0.5;
+      const reflX = riverCenter + (x - riverCenter) * 0.45;
+      for (let r = 0; r < 6; r++) {
+        reflections.push(new WaterReflection(reflX + (Math.random() - 0.5) * 50, palette[0]));
+      }
+    }
+
+    function launchTargetedRocket(targetX, targetY, palette) {
+      const startX = width * (0.3 + Math.random() * 0.4);
+      const startY = height * 0.74;
+      const pal = palette || PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      rockets.push(new Rocket(startX, startY, targetX, targetY, pal));
+    }
+
+    function launchRandomRocket() {
+      const targetX = width * (0.16 + Math.random() * 0.68);
+      const targetY = height * (0.15 + Math.random() * 0.28);
+      const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      launchTargetedRocket(targetX, targetY, palette);
+    }
+
+    let nextLaunch = getNow() + 3200;
+    function scheduleAutoFireworks() {
+      const now = getNow();
+      if (textState === 'dispersed' && now >= nextLaunch) {
+        launchRandomRocket();
+        if (Math.random() < 0.6) {
+          setTimeout(launchRandomRocket, 280);
+        }
+        nextLaunch = now + Math.random() * 650 + 450;
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+      launchTargetedRocket(clickX, clickY);
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      const now = getNow();
+
+      // 1. Text Particles
+      if (textParticles.length > 0) {
+        textParticles = textParticles.filter(p => {
+          const alive = p.update(now);
+          if (alive) p.draw(ctx);
+          return alive;
+        });
+      }
+
+      // 2. Rockets
+      rockets = rockets.filter(r => {
+        const flying = r.update();
+        if (flying) {
+          r.draw(ctx);
+          return true;
+        } else {
+          explode(r.x, r.y, r.palette);
+          return false;
+        }
+      });
+
+      // 3. Sparks
+      sparks = sparks.filter(s => {
+        const alive = s.update();
+        if (alive) s.draw(ctx);
+        return alive;
+      });
+
+      // 4. Water Reflections
+      reflections = reflections.filter(rf => {
+        const alive = rf.update();
+        if (alive) rf.draw(ctx);
+        return alive;
+      });
+
+      // 5. Auto fireworks
+      scheduleAutoFireworks();
+
+      requestAnimationFrame(animate);
+    }
+
+    initTextParticles();
+    animate();
+  </script>
+</body>
+</html>

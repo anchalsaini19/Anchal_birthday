@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchal · Happy Birthday Living ASCII</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050506;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body[data-theme="paper"] { background: #f2f2f2; }
+    #portrait {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .ascii-hud {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .ascii-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 12, 16, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 244, 224, 0.85);
+      font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .ascii-btn {
+      pointer-events: auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(12, 12, 16, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.88);
+      font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .ascii-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .ascii-btn:active { transform: scale(0.95); }
+    body[data-theme="paper"] .ascii-tag,
+    body[data-theme="paper"] .ascii-btn {
+      background: rgba(255, 255, 255, 0.72);
+      color: #1c1917;
+      border-color: rgba(0, 0, 0, 0.14);
+    }
+    @media (max-width: 640px) {
+      .ascii-hud { top: 12px; left: 12px; gap: 6px; }
+      .ascii-tag { font-size: 9.5px; padding: 5px 10px; letter-spacing: 0.12em; }
+      .ascii-btn { font-size: 10px; padding: 5px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="portrait" aria-label="Living animated ASCII portrait of Anchal"></canvas>
+
+  <div class="ascii-hud">
+    <span class="ascii-tag">Anchal · Living ASCII</span>
+    <button type="button" class="ascii-btn" id="replayBtn" title="Replay reveal (R)">↺ Replay</button>
+    <button type="button" class="ascii-btn" id="themeBtn" title="Toggle Dark / Paper (T)">◐</button>
+  </div>
+
+  <script>
+    window.PORTRAIT_SETTINGS = {
+      eyes: [
+        { x: 0.458, y: 0.327, w: 0.074, h: 0.024 },
+        { x: 0.612, y: 0.350, w: 0.074, h: 0.024 }
+      ],
+      face: { x: 0.535, y: 0.381, w: 0.163, h: 0.151 },
+      wind: { x: 0.85, y: -0.15 },
+      body: [[[0.016, 1], [0.063, 0.705], [0.167, 0.474], [0.313, 0.474], [0.495, 0.526], [0.677, 0.513], [0.854, 0.577], [0.964, 0.846], [0.964, 1]]],
+      hand: [],
+      fingers: []
+    };
+    window.PORTRAIT_SRC = "/assets/anchal-ascii-portrait.png";
+    window.BOY_SETTINGS = {
+      eyes: [{ x: 0.562, y: 0.106, w: 0.036, h: 0.018 }],
+      face: { x: 0.515, y: 0.115, w: 0.130, h: 0.080 },
+      wind: { x: -0.75, y: -0.10 },
+      body: [[[0.28, 1], [0.28, 0.19], [0.64, 0.21], [0.94, 0.25], [0.94, 1]]],
+      bouquet: { x0: 0.54, y0: 0.21, x1: 0.96, y1: 0.52 },
+      hipY: 0.56
+    };
+    window.BOY_SRC = "/assets/boy-bouquet-ascii.png";
+  </script>
+  <script src="/assets/animated-ascii.js"></script>
+</body>
+</html>

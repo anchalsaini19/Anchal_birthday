@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+*.bak
+ref_original_bak/
+npm-debug.log*

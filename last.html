@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Birthday Anchal ♥️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#070709;
+  --panel:#101015;
+  --panel-2:#17171d;
+  --text:#f8f6ff;
+  --muted:#8e8b9c;
+  --gold:#ffb869;
+  --gold-2:#ff9a4d;
+  --read:#8dd8ff;
+  --line:rgba(255,255,255,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:#070709;
+  color:var(--text);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ---------- cinematic background ---------- */
+.bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+}
+
+.aurora{
+  position:absolute;
+  width:70vw;
+  height:70vw;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.45;
+  mix-blend-mode:screen;
+}
+
+.a1{
+  background:#ff7a7a;
+  top:-15%;
+  left:-10%;
+  animation:float1 16s ease-in-out infinite;
+}
+
+.a2{
+  background:#7a8cff;
+  bottom:-20%;
+  right:-10%;
+  animation:float2 18s ease-in-out infinite;
+}
+
+.a3{
+  background:#ffb869;
+  top:30%;
+  left:40%;
+  animation:float3 20s ease-in-out infinite;
+}
+
+@keyframes float1{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(60px,40px) scale(1.08);}
+}
+@keyframes float2{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(-50px,-30px) scale(1.1);}
+}
+@keyframes float3{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(-30px,20px) scale(1.06);}
+}
+
+.grain{
+  position:absolute;
+  inset:0;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- phone ---------- */
+.phone{
+  position:relative;
+  z-index:2;
+  width:min(390px, 94vw);
+  height:min(780px, 92vh);
+  max-height:840px;
+  background:#09090d;
+  border-radius:44px;
+  padding:10px;
+  box-shadow:0 30px 90px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08);
+  display:flex;
+}
+
+.screen{
+  position:relative;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,#121218,#0a0a0f);
+  border-radius:36px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* notch / dynamic island */
+.notch{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:105px;
+  height:24px;
+  background:#000;
+  border-radius:20px;
+  z-index:5;
+}
+
+/* status */
+.status{
+  position:relative;
+  z-index:4;
+  height:36px;
+  padding:0 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:600;
+  color:#fff;
+  opacity:0;
+}
+
+/* header */
+.header{
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 16px 12px;
+  border-bottom:1px solid var(--line);
+  background:rgba(18,18,24,.6);
+  backdrop-filter:blur(20px);
+  opacity:0;
+}
+
+.avatar{
+  position:relative;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 6px 18px rgba(0,0,0,.4);
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+}
+
+.online{
+  position:absolute;
+  bottom:1px;
+  right:1px;
+  width:10px;
+  height:10px;
+  background:#34d399;
+  border-radius:50%;
+  border:2px solid #101015;
+}
+
+.meta{flex:1;}
+.name{font-weight:600;font-size:15px;line-height:1.2;}
+.status-text{font-size:11px;color:#a3a0b0;}
+
+/* chat body */
+.chat{
+  flex:1;
+  overflow-y:auto;
+  padding:16px 14px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  scroll-behavior:smooth;
+}
+
+.chat::-webkit-scrollbar{display:none;}
+
+.divider{
+  align-self:center;
+  padding:4px 10px;
+  font-size:10px;
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#7c788a;
+  background:rgba(255,255,255,.04);
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.row{
+  display:flex;
+  flex-direction:column;
+  max-width:82%;
+  align-self:flex-end;
+}
+
+.bubble{
+  position:relative;
+  padding:10px 14px;
+  background:linear-gradient(145deg, #a855f7 0%, #7c3aed 100%);
+  color:#fff;
+  border-radius:18px 18px 4px 18px;
+  font-size:13.5px;
+  line-height:1.45;
+  box-shadow:0 8px 24px rgba(124, 58, 237, .3);
+  word-break:break-word;
+}
+
+.bubble::after{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:inherit;
+  background:linear-gradient(180deg, rgba(255,255,255,.16), transparent 45%);
+  pointer-events:none;
+}
+
+.tapback{
+  position:absolute;
+  top:-14px;
+  left:-8px;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:#211c25;
+  border:2px solid #18131b;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  transform:scale(0);
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+
+.receipt{
+  align-self:flex-end;
+  margin:2px 4px 4px 0;
+  font-size:10px;
+  color:var(--read);
+  opacity:0;
+}
+
+/* Gift Unlock Card inside Chat */
+.gift-unlock-card {
+  align-self: center;
+  width: 96%;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(35, 25, 45, 0.9) 0%, rgba(20, 15, 30, 0.95) 100%);
+  border: 1px solid rgba(255, 215, 120, 0.4);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(234, 179, 8, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gift-unlock-card:hover {
+  transform: scale(1.02);
+  border-color: rgba(255, 215, 120, 0.8);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(234, 179, 8, 0.4);
+}
+
+.gift-unlock-card.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gift-card-icon {
+  font-size: 28px;
+  animation: bounceGift 2.4s infinite ease-in-out;
+}
+
+@keyframes bounceGift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(-6deg); }
+}
+
+.gift-card-content {
+  flex: 1;
+}
+
+.gift-card-title {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fde047;
+  letter-spacing: 0.02em;
+}
+
+.gift-card-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 2px;
+}
+
+.gift-card-btn {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+  color: #1a1005;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.4);
+}
+
+/* composer */
+.composer{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+  opacity:0;
+}
+
+.pill{
+  flex:1;
+  min-height:38px;
+  padding:0 16px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+  display:flex;
+  align-items:center;
+  font-size:13px;
+  overflow:hidden;
+}
+
+.placeholder{color:#7f7b8c;}
+.typed{color:var(--text);}
+
+.cursor{
+  width:2px;
+  height:14px;
+  background:var(--gold);
+  margin-left:2px;
+  border-radius:1px;
+  animation:blink .9s steps(1) infinite;
+}
+
+@keyframes blink{50%{opacity:0;}}
+
+.send{
+  width:38px;
+  height:38px;
+  border:none;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  color:#1b1208;
+  font-size:15px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(255,184,105,.28);
+}
+
+/* ---------- footer ---------- */
+.footer{
+  position:fixed;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+
+.footer small{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#8e8b9c;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.replay{
+  border:none;
+  background:none;
+  color:#9b97aa;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.12em;
+  cursor:pointer;
+  transition: color 0.2s ease;
+}
+
+.replay:hover{color:var(--gold);}
+
+.footer-gift-btn {
+  border: 1px solid rgba(255, 215, 120, 0.4);
+  background: rgba(30, 20, 40, 0.85);
+  color: #fde047;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  transition: all 0.25s ease;
+}
+
+.footer-gift-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(45, 30, 60, 0.95);
+  border-color: #fde047;
+  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+}
+
+/* =========================================================
+   FULLSCREEN MODAL: STARRY NIGHT FIREWORKS EXPERIENCE
+   ========================================================= */
+#fireworks-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #02040b;
+}
+#fireworks-modal.active {
+  display: block !important;
+  animation: modalFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="grain"></div>
+</div>
+
+<div class="phone">
+  <div class="screen">
+
+    <div class="notch"></div>
+
+    <div class="status" id="statusBar">
+      <span id="time">--:--</span>
+      <span>📶 🔋</span>
+    </div>
+
+    <div class="header" id="header">
+      <div class="avatar">
+        <img src="/ref/girl_reveal.jpg" alt="Anchal" />
+        <div class="online"></div>
+      </div>
+      <div class="meta">
+        <div class="name">Anchal ❤️</div>
+        <div class="status-text">online</div>
+      </div>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="composer" id="composer">
+      <div class="pill">
+        <span class="placeholder" id="placeholder">iMessage</span>
+        <span class="typed" id="typed"></span>
+        <span class="cursor" id="cursor"></span>
+      </div>
+      <div class="send">↑</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <small>END OF MESSAGE CHAPTER</small>
+  <div class="action-buttons">
+    <button class="replay" id="replay">↺ Replay Story</button>
+    
+  </div>
+</div>
+
+<!-- =========================================================
+     FULLSCREEN FINALE: 3D UNBOXING & STARRY NIGHT FIREWORKS
+     ========================================================= -->
+<div id="fireworks-modal">
+  <iframe id="fireworks-iframe" style="width:100%; height:100%; border:none; display:block;" allow="autoplay"></iframe>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+/* ---------- Clock ---------- */
+function updateClock(){
+  const d = new Date();
+  document.getElementById('time').textContent = d.toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* ---------- Messages Sequence ---------- */
+const MESSAGES = [
+  "Happy Birthday, my sweet Anchal! ✨",
+  "Every single second with you is my favourite story.",
+  "Your smile, your curls, your gentle heart — you are truly one in a billion ♡",
+  "May this new chapter bring you endless joy, love, and all the happiness you deserve.",
+  "Always here for you, forever and always. Happy Birthday, my love! ❤️"
+];
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const chat = document.getElementById('chat');
+const placeholder = document.getElementById('placeholder');
+const typed = document.getElementById('typed');
+const cursor = document.getElementById('cursor');
+
+function scrollBottom(){
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function typeMessage(text){
+  placeholder.style.display = 'none';
+  cursor.style.display = 'inline-block';
+  typed.textContent = '';
+  for(let i=0;i<text.length;i++){
+    typed.textContent += text[i];
+    await sleep(26 + Math.random()*22);
+  }
+  await sleep(150);
+}
+
+async function clearComposer(){
+  typed.textContent = '';
+  placeholder.style.display = 'inline';
+}
+
+async function run(){
+  chat.innerHTML = '';
+
+  const divider = document.createElement('div');
+  divider.className = 'divider';
+  divider.textContent = 'Today • Birthday Special';
+  chat.appendChild(divider);
+
+  gsap.set(['#statusBar','#header','#composer'], {opacity:0, y:-8});
+  gsap.set(divider, {opacity:0});
+
+  await sleep(180);
+  gsap.to('#statusBar', {opacity:1, y:0, duration:.55, ease:'power2.out'});
+  await sleep(140);
+  gsap.to('#header', {opacity:1, y:0, duration:.55, ease:'power2.out'});
+  await sleep(220);
+  gsap.to(divider, {opacity:1, duration:.45});
+  gsap.to('#composer', {opacity:1, duration:.55});
+  await sleep(520);
+
+  for(let i=0; i<MESSAGES.length; i++){
+    const text = MESSAGES[i];
+    const last = i === MESSAGES.length - 1;
+
+    await typeMessage(text);
+    await sleep(200);
+    await clearComposer();
+
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+
+    row.appendChild(bubble);
+    chat.appendChild(row);
+
+    gsap.fromTo(
+      bubble,
+      {opacity:0, scale:.7, y:20, x:12},
+      {opacity:1, scale:1, y:0, x:0, duration:.52, ease:'back.out(1.6)'}
+    );
+    scrollBottom();
+
+    if(last){
+      const receipt = document.createElement('div');
+      receipt.className = 'receipt';
+      receipt.textContent = `Read ${new Date().toLocaleTimeString([], {
+        hour:'numeric',
+        minute:'2-digit',
+        hour12:true
+      })} ✓✓`;
+      chat.appendChild(receipt);
+      gsap.to(receipt, {opacity:1, duration:.45});
+
+      const tap = document.createElement('div');
+      tap.className = 'tapback';
+      tap.textContent = '❤️';
+      bubble.appendChild(tap);
+      gsap.to(tap, {scale:1, duration:.6, ease:'back.out(3.2)'});
+
+      // Append the Interactive Gift Card inside the Chat!
+      await sleep(600);
+      const giftCard = document.createElement('div');
+      giftCard.className = 'gift-unlock-card';
+      giftCard.innerHTML = `
+        <div class="gift-card-icon">🎁</div>
+        <div class="gift-card-content">
+          <div class="gift-card-title">Secret Birthday Gift For Anchal ✨</div>
+          <div class="gift-card-desc">Click to open your special Starry Night surprise</div>
+        </div>
+        <div class="gift-card-btn">Open ❯</div>
+      `;
+      chat.appendChild(giftCard);
+      scrollBottom();
+
+      setTimeout(() => {
+        giftCard.classList.add('visible');
+        scrollBottom();
+      }, 100);
+
+      giftCard.addEventListener('click', openFireworksModal);
+    } else {
+      await sleep(320);
+    }
+  }
+}
+
+document.getElementById('replay').addEventListener('click', run);
+
+
+/* =========================================================
+   EXACT MIYO STARRY NIGHT FIREWORKS MODAL
+   ========================================================= */
+const modal = document.getElementById('fireworks-modal');
+const fireworksIframe = document.getElementById('fireworks-iframe');
+
+// One-shot song played once (non-looping) when clicking "Open" on Secret Birthday Gift card
+const secretGiftSong = new Audio('/sounds/secret-gift-song.mp3');
+secretGiftSong.preload = 'auto';
+secretGiftSong.loop = false;
+secretGiftSong.addEventListener('ended', () => {
+  secretGiftSong.pause();
+  secretGiftSong.currentTime = 0;
+});
+window.__secretGiftSong = secretGiftSong;
+
+function stopPage1BackgroundMusic() {
+  try {
+    const topWin = window.top || window.parent || window;
+    const targets = [topWin];
+    for (let i = 0; i < topWin.frames.length; i++) {
+      targets.push(topWin.frames[i]);
+    }
+    targets.forEach((win) => {
+      if (!win || win === window) return;
+      try {
+        win.postMessage({ type: 'STOP_PAGE1_MUSIC' }, '*');
+        const doc = win.document;
+        if (doc) {
+          doc.querySelectorAll('audio, video').forEach((media) => {
+            try { media.pause(); } catch (e) {}
+          });
+          const mp = doc.getElementById('musicPlayer');
+          if (mp) mp.classList.remove('is-playing');
+        }
+      } catch (e) {}
+    });
+  } catch (e) {}
+}
+
+function openFireworksModal() {
+  if (!modal || !fireworksIframe) return;
+  stopPage1BackgroundMusic();
+  try {
+    secretGiftSong.loop = false;
+    secretGiftSong.pause();
+    secretGiftSong.currentTime = 0;
+    const p = secretGiftSong.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  } catch (e) {}
+  modal.classList.add('active');
+  fireworksIframe.src = '/miyo.html';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFireworksModal() {
+  if (!modal || !fireworksIframe) return;
+  try {
+    secretGiftSong.pause();
+    secretGiftSong.currentTime = 0;
+  } catch (e) {}
+  modal.classList.remove('active');
+  fireworksIframe.src = '';
+  document.body.style.overflow = '';
+}
+
+window.openFireworksModal = openFireworksModal;
+window.closeFireworksModal = closeFireworksModal;
+
+/* ---------- Start only when visible in viewport ---------- */
+let started = false;
+function startExperience(){
+  if(started) return;
+  started = true;
+  setTimeout(run, 350);
+}
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting && entry.intersectionRatio > 0.25){
+        startExperience();
+      }
+    });
+  },
+  {threshold:[0.25]}
+);
+observer.observe(document.querySelector('.screen'));
+</script>
+
+</body>
+</html>

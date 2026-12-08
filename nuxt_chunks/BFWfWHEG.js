@@ -1,0 +1,1 @@
+import{d as s,o as t,c as l,w as r,r as n,m as p,a as c,D as d}from"./DPyfxiFl.js";const f=s({__name:"DialogClose",props:{asChild:{type:Boolean},as:{}},setup(a){const e=a;return(o,i)=>(t(),l(c(d),p({"data-slot":"dialog-close"},e),{default:r(()=>[n(o.$slots,"default")]),_:3},16))}});export{f as _};
