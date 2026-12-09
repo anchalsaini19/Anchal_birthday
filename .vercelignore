@@ -1,5 +1,45 @@
-node_modules/
+# Git & local dev files (not needed for static Vercel hosting)
 .git/
+.gitignore
+.vercelignore
+server.js
+README.md
+package.json
+package-lock.json
+
+# Dependencies & Vercel local state
+node_modules/
 .vercel/
+
+# Backups & dev/scraper artifacts
 *.bak
+*.cjs
+nuxt_chunks/
 ref_original_bak/
+
+# Unused / oversized media & test artifacts
+template_demo.mp4
+couple video.mp4
+videos/AQPPE*.mp4
+frames/frame_*.png
+frames/trans_*.png
+assets/fireworks-bg-mobile*.webp
+fireworks-test.html
+ref/miyo_bg_clean.png
+ref/miyo_birthday_song.mp3
+ref/happy_birthday_music.mp3
+ref/demo_audio.aac
+ref/fireworks_bg.jpg
+ref/birthday_4_cover.webp
+
+# Environment & secrets
+.env*
+*token*
+*.pem
+*.key
+
+# OS & logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
